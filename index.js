@@ -13,8 +13,8 @@ const database = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     ssl: process.env.DB_SSL === 'true'
-        ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
-        : undefined
+    ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
+    : undefined
 });
 
 app.set('view engine', 'ejs');
