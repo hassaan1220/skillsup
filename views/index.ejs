@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SkillsUp | Learn skills that move you forward</title>
+        <style>
+:root{--brand:#5b3df5;--dark:#14112b;--soft:#f4f2ff;--accent:#ffb020;--muted:#5f5b75}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--dark);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,92%);margin:auto}
+section{scroll-margin-top:80px}
+section.wrap{padding:56px 0 8px}
+h2{font-size:1.8rem;margin-bottom:22px}
+.nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #eceaf5;z-index:10}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-size:1.5rem;font-weight:800}
+.logo span{color:var(--brand)}
+#menu{display:flex;gap:24px;align-items:center}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:8px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.light{background:#fff;color:var(--brand);border-color:#fff}
+.hero{background:var(--soft);padding:70px 0}
+.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--muted);max-width:480px}
+.search{display:flex;gap:8px;background:#fff;padding:8px;border-radius:12px;margin:24px 0 10px;max-width:500px;box-shadow:0 8px 24px #5b3df522}
+.search input{flex:1;min-width:0;border:0;padding:0 10px;font:inherit;outline-offset:2px}
+.hint{font-size:.9rem}
+.art{position:relative;padding:30px 10px}
+.screen{aspect-ratio:16/11;border-radius:20px;background:linear-gradient(135deg,var(--brand),#b14cf0);display:grid;place-items:center;position:relative}
+.play{width:76px;height:76px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:1.6rem}
+.bar{position:absolute;left:24px;right:24px;bottom:22px;height:6px;border-radius:6px;background:#ffffff55}
+.bar i{display:block;width:62%;height:100%;border-radius:6px;background:var(--accent)}
+.chip{position:absolute;background:#fff;padding:10px 14px;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 10px 25px #14112b22}
+.c1{top:8px;left:0}.c2{bottom:8px;right:0}
+.cats{display:flex;flex-wrap:wrap;gap:12px}
+.cat{font:inherit;background:#fff;border:1px solid #ddd9ee;border-radius:30px;padding:10px 20px;cursor:pointer}
+.cat.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{border:1px solid #eceaf5;border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #14112b1a}
+.thumb{height:140px;display:grid;place-items:center;font-size:3rem}
+.body{padding:16px}
+.body h3{font-size:1.05rem;line-height:1.35;min-height:2.8em}
+.meta{font-size:.85rem;color:var(--muted);margin:6px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;font-size:1.1rem}
+.why{margin-top:64px;padding:56px 0;background:var(--dark);color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.three p{color:#c9c6df}
+.cta{background:var(--brand);color:#fff;border-radius:18px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin-bottom:4px}
+.faq{max-width:800px}
+details{border-bottom:1px solid #e6e3f2;padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+footer{background:var(--soft);margin-top:64px;padding:44px 0 20px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.foot a:not(.logo){display:block;color:var(--muted)}
+.copy{text-align:center;margin-top:30px;color:var(--muted);font-size:.9rem}
+@media(max-width:800px){
+  .burger{display:block}
+  #menu{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid #eceaf5}
+  #menu.open{display:flex}
+  .hero{padding:40px 0}
+  .hero-in,.three{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+</style>
+    </head>
+    <body>
+
+        <header class="nav">
+            <div class="wrap nav-in">
+                <a href="/" class="logo">Skills<span>Up</span></a>
+                <button class="burger" id="burger" aria-label="Open menu"
+                    aria-expanded="false">☰</button>
+                <nav id="menu">
+                    <a href="#categories">Categories</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#teach">Teach</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="/login" class="btn ghost">Log in</a>
+                    <a href="/signup" class="btn">Sign up</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="wrap hero-in">
+                    <div>
+                        <h1>Learn a new skill.<br><em>Level up</em> your
+                            life.</h1>
+                        <p>Practical video courses in coding, design, business
+                            and more. Learn at your own pace, on any device.</p>
+                        <form class="search" id="searchForm" role="search">
+                            <input type="search" id="searchInput"
+                                placeholder="What do you want to learn?"
+                                aria-label="Search courses">
+                            <button class="btn" type="submit">Search</button>
+                        </form>
+                        <p class="hint">Popular: Python, UI design,
+                            marketing</p>
+                    </div>
+                    <div class="art" aria-hidden="true">
+                        <div class="screen">
+                            <div class="play">▶</div>
+                            <div class="bar"><i></i></div>
+                        </div>
+                        <div class="chip c1">📜 Certificate on completion</div>
+                        <div class="chip c2">⏱ Learn at your pace</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="wrap" id="categories">
+                <h2>Browse by category</h2>
+                <div class="cats" id="cats">
+                    <button class="cat active" data-cat="all">✨ All</button>
+                    <button class="cat" data-cat="dev">💻 Development</button>
+                    <button class="cat" data-cat="design">🎨 Design</button>
+                    <button class="cat" data-cat="business">📈 Business</button>
+                    <button class="cat" data-cat="marketing">📣
+                        Marketing</button>
+                    <button class="cat" data-cat="language">🗣
+                        Languages</button>
+                </div>
+            </section>
+
+            <section class="wrap" id="courses">
+                <h2>Featured courses</h2>
+                <div class="grid" id="grid"></div>
+                <p id="empty" hidden>No courses match your search. Try another
+                    word or category.</p>
+            </section>
+
+            <section class="why">
+                <div class="wrap">
+                    <h2>Why learn on SkillsUp</h2>
+                    <div class="three">
+                        <div><b>🎯 Project-based</b><p>Build real things as you
+                                learn, not just watch videos.</p></div>
+                        <div><b>📱 Any device</b><p>Start on your laptop and
+                                continue on your phone.</p></div>
+                        <div><b>🏆 Certificates</b><p>Show what you have
+                                completed to employers and clients.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="wrap" id="teach">
+                <div class="cta">
+                    <div>
+                        <h2>Share what you know</h2>
+                        <p>Create a course, reach learners and earn from your
+                            skills.</p>
+                    </div>
+                    <a href="#" class="btn light">Become an instructor</a>
+                </div>
+            </section>
+
+            <section class="wrap faq" id="faq">
+                <h2>Frequently asked questions</h2>
+                <details><summary>Do I need any experience?</summary><p>No. Each
+                        course shows its level, so you can start with beginner
+                        ones.</p></details>
+                <details><summary>Can I learn at my own pace?</summary><p>Yes.
+                        Lessons are pre-recorded, so you watch whenever you
+                        like.</p></details>
+                <details><summary>Will I get a certificate?</summary><p>You
+                        receive a certificate when you complete a
+                        course.</p></details>
+            </section>
+        </main>
+
+        <footer>
+            <div class="wrap foot">
+                <div><a href="#" class="logo">Skills<span>Up</span></a><p>Skills
+                        that move you forward.</p></div>
+                <div><b>Learn</b><a href="#courses">Courses</a><a
+                        href="#categories">Categories</a></div>
+                <div><b>Company</b><a href="#">About</a><a
+                        href="#">Contact</a></div>
+                <div><b>Legal</b><a href="#">Privacy</a><a
+                        href="#">Terms</a></div>
+            </div>
+            <p class="copy">© <span id="year"></span> SkillsUp</p>
+        </footer>
+
+        <script>
+// Sample courses: replace with data from your backend
+const courses = [
+  {title:"Web Development: HTML, CSS and JavaScript", cat:"dev", icon:"💻", level:"Beginner", price:2999, bg:"#e3e0ff"},
+  {title:"Python Programming from Zero", cat:"dev", icon:"🐍", level:"Beginner", price:2499, bg:"#dcf3e4"},
+  {title:"UI/UX Design Essentials", cat:"design", icon:"🎨", level:"Beginner", price:2199, bg:"#ffe3ee"},
+  {title:"Graphic Design for Social Media", cat:"design", icon:"🖌️", level:"Intermediate", price:1799, bg:"#fff0d6"},
+  {title:"Freelancing: Win Your First Client", cat:"business", icon:"🤝", level:"Beginner", price:1499, bg:"#dff0ff"},
+  {title:"Excel for Business and Data", cat:"business", icon:"📊", level:"Intermediate", price:1999, bg:"#dcf3e4"},
+  {title:"Digital Marketing Fundamentals", cat:"marketing", icon:"📣", level:"Beginner", price:2299, bg:"#ffe8de"},
+  {title:"Spoken English with Confidence", cat:"language", icon:"🗣️", level:"All levels", price:1299, bg:"#e3e0ff"}
+];
+
+const $ = id => document.getElementById(id);
+let category = "all";
+
+function render() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const list = courses.filter(c =>
+    (category === "all" || c.cat === category) && c.title.toLowerCase().includes(q));
+
+  $("grid").innerHTML = list.map(c => `
+    <article class="card">
+      <div class="thumb" style="background:${c.bg}">${c.icon}</div>
+      <div class="body">
+        <h3>${c.title}</h3>
+        <p class="meta">${c.level} · Video course</p>
+        <div class="row"><span class="price">Rs ${c.price.toLocaleString("en-PK")}</span><a href="#" class="btn ghost">View</a></div>
+      </div>
+    </article>`).join("");
+  $("empty").hidden = list.length > 0;
+}
+
+$("cats").addEventListener("click", e => {
+  const btn = e.target.closest(".cat");
+  if (!btn) return;
+  category = btn.dataset.cat;
+  document.querySelectorAll(".cat").forEach(b => b.classList.toggle("active", b === btn));
+  render();
+});
+
+$("searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  category = "all";
+  document.querySelectorAll(".cat").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+  render();
+  $("courses").scrollIntoView();
+});
+$("searchInput").addEventListener("input", render);
+
+$("burger").addEventListener("click", () => {
+  const open = $("menu").classList.toggle("open");
+  $("burger").setAttribute("aria-expanded", open);
+});
+$("menu").addEventListener("click", e => {
+  if (e.target.tagName === "A") {
+    $("menu").classList.remove("open");
+    $("burger").setAttribute("aria-expanded", false);
+  }
+});
+
+$("year").textContent = new Date().getFullYear();
+render();
+</script>
+    </body>
+</html>

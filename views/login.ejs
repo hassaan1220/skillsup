@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Log in | SkillsUp</title>
+        <style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f2ff;color:#14112b;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{background:#fff;width:100%;max-width:420px;padding:36px 30px;border-radius:18px;box-shadow:0 14px 40px #5b3df522}
+a{color:#5b3df5;text-decoration:none;font-weight:600}
+.logo{display:block;text-align:center;font-size:1.6rem;font-weight:800;color:#14112b;margin-bottom:18px}
+.logo span{color:#5b3df5}
+h1{font-size:1.5rem;text-align:center}
+.sub{text-align:center;color:#5f5b75;margin:4px 0 22px}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input{width:100%;padding:11px 12px;border:1px solid #ddd9ee;border-radius:8px;font:inherit}
+input:focus{outline:2px solid #5b3df5;border-color:transparent}
+.show{display:flex;align-items:center;gap:8px;font-size:.9rem;margin-top:10px;font-weight:400}
+.show input{width:auto}
+button{width:100%;margin-top:20px;padding:12px;background:#5b3df5;color:#fff;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+#msg{min-height:1.5em;margin-top:12px;text-align:center;font-size:.9rem;color:#c62828}
+#msg.ok{color:#1b7f3b}
+.alt{text-align:center;margin-top:8px;font-size:.95rem}
+
+/* Navbar (same as landing page) */
+body{display:flex;flex-direction:column;padding:0;line-height:1.6}
+.wrap{width:min(1140px,92%);margin:auto}
+.nav{position:sticky;top:0;width:100%;background:#fff;border-bottom:1px solid #eceaf5;z-index:10}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:70px}
+.nav .logo{display:inline;margin:0;font-size:1.5rem}
+.nav a{color:inherit;font-weight:400}
+.nav a.logo{font-weight:800}
+#menu{display:flex;gap:24px;align-items:center}
+.burger.burger{display:none;width:auto;margin:0;padding:0;background:none;color:inherit;border:0;font-size:1.6rem}
+.nav a.btn{display:inline-block;background:#5b3df5;color:#fff;border:2px solid #5b3df5;border-radius:8px;padding:8px 18px;font-weight:600}
+.nav a.btn.ghost{background:transparent;color:#5b3df5}
+main.card{margin:auto;width:min(420px,92%)}
+.page{flex:1;display:flex;width:100%;padding:32px 0}
+@media(max-width:800px){
+  .burger.burger{display:block}
+  #menu{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid #eceaf5}
+  #menu.open{display:flex}
+}
+
+/* Footer (same as landing page) */
+footer{width:100%;background:#fff;border-top:1px solid #eceaf5;padding:44px 0 20px}
+footer .logo{display:inline;font-size:1.5rem}
+footer p{margin-top:0}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.foot b{display:block}
+.foot a:not(.logo){display:block;color:#5f5b75;font-weight:400}
+.copy{text-align:center;margin-top:30px;color:#5f5b75;font-size:.9rem}
+@media(max-width:800px){.foot{grid-template-columns:1fr 1fr}}
+  </style>
+    </head>
+    <body>
+        <header class="nav">
+            <div class="wrap nav-in">
+                <a href="/" class="logo">Skills<span>Up</span></a>
+                <button class="burger" id="burger" aria-label="Open menu"
+                    aria-expanded="false">☰</button>
+                <nav id="menu">
+                    <a href="index.html#categories">Categories</a>
+                    <a href="index.html#courses">Courses</a>
+                    <a href="index.html#teach">Teach</a>
+                    <a href="index.html#faq">FAQ</a>
+                    <a href="/login" class="btn ghost">Log in</a>
+                    <a href="/signup" class="btn">Sign up</a>
+                </nav>
+            </div>
+        </header>
+        <div class="page">
+            <main class="card">
+                <h1>Welcome back</h1>
+                <p class="sub">Log in to continue learning</p>
+                <form id="form">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email"
+                        autocomplete="email" required>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password"
+                        autocomplete="current-password" required data-pass>
+                    <label class="show"><input type="checkbox" id="show"> Show
+                        password</label>
+                    <button type="submit">Log in</button>
+                    <p id="msg" role="status"></p>
+                </form>
+                <p class="alt">New to SkillsUp? <a href="signup.html">Sign
+                        up</a></p>
+            </main>
+        </div>
+        <footer>
+            <div class="wrap foot">
+                <div><a href="index.html"
+                        class="logo">Skills<span>Up</span></a><p>Skills that
+                        move you forward.</p></div>
+                <div><b>Learn</b><a href="index.html#courses">Courses</a><a
+                        href="index.html#categories">Categories</a></div>
+                <div><b>Company</b><a href="#">About</a><a
+                        href="#">Contact</a></div>
+                <div><b>Legal</b><a href="#">Privacy</a><a
+                        href="#">Terms</a></div>
+            </div>
+            <p class="copy">© <span id="year"></span> SkillsUp</p>
+        </footer>
+        <script>
+    const form = document.getElementById("form");
+    const msg = document.getElementById("msg");
+
+    document.getElementById("show").addEventListener("change", e => {
+      form.querySelectorAll("[data-pass]").forEach(i => i.type = e.target.checked ? "text" : "password");
+    });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      msg.className = "";
+      msg.textContent = "";
+      // Connect your backend here (send the form data with fetch)
+      msg.className = "ok";
+      msg.textContent = "Form looks good. Login is not connected to a server yet.";
+    });
+
+    document.getElementById("burger").addEventListener("click", e => {
+      const open = document.getElementById("menu").classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", open);
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+    </body>
+</html>
