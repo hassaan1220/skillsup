@@ -6,15 +6,15 @@ import bcrypt from 'bcrypt';
 const app = express();
 const port = process.env.PORT || 3000;
 
+const isLocal = ['localhost', '127.0.0.1'].includes(process.env.DB_HOST);
+
 const database = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    ssl: process.env.DB_SSL === 'true'
-    ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
-    : undefined
+    ssl: isLocal ? undefined : { minVersion: 'TLSv1.2', rejectUnauthorized: true }
 });
 
 app.set('view engine', 'ejs');
